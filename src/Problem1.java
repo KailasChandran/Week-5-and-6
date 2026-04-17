@@ -1,29 +1,58 @@
 import java.util.Scanner;
 
-class VotingEligibility {
+class EmployeeBonus {
     public static void main(String[] args) {
 
-        try (Scanner input = new Scanner(System.in)) {
+        Scanner input = new Scanner(System.in);
 
-            int[] ages = new int[10];
+        int size = 10;
 
-            for (int i = 0; i < ages.length; i++) {
-                System.out.print("Enter age of student " + (i + 1) + ": ");
-                ages[i] = input.nextInt();
+        double[] salary = new double[size];
+        double[] yearsOfService = new double[size];
+        double[] bonus = new double[size];
+        double[] newSalary = new double[size];
 
-                if (ages[i] < 0) {
-                    System.out.println("Invalid age");
-                    System.exit(0);
-                }
+        double totalBonus = 0;
+        double totalOldSalary = 0;
+        double totalNewSalary = 0;
+
+        for (int i = 0; i < size; i++) {
+
+            System.out.print("Enter salary for employee " + (i + 1) + ": ");
+            double s = input.nextDouble();
+
+            System.out.print("Enter years of service for employee " + (i + 1) + ": ");
+            double y = input.nextDouble();
+
+            if (s <= 0 || y < 0) {
+                System.out.println("Invalid input. Enter again.");
+                i--;
+                continue;
             }
 
-            for (int i = 0; i < ages.length; i++) {
-                if (ages[i] >= 18) {
-                    System.out.println("The student with age " + ages[i] + " can vote");
-                } else {
-                    System.out.println("The student with age " + ages[i] + " cannot vote");
-                }
-            }
+            salary[i] = s;
+            yearsOfService[i] = y;
         }
+
+        for (int i = 0; i < size; i++) {
+
+            if (yearsOfService[i] > 5) {
+                bonus[i] = salary[i] * 0.05;
+            } else {
+                bonus[i] = salary[i] * 0.02;
+            }
+
+            newSalary[i] = salary[i] + bonus[i];
+
+            totalBonus += bonus[i];
+            totalOldSalary += salary[i];
+            totalNewSalary += newSalary[i];
+        }
+
+        System.out.println("Total Bonus = " + totalBonus);
+        System.out.println("Total Old Salary = " + totalOldSalary);
+        System.out.println("Total New Salary = " + totalNewSalary);
+
+        input.close();
     }
 }

@@ -1,41 +1,51 @@
 import java.util.Scanner;
 
-class NumberCheckArray {
+class FriendsComparison {
     public static void main(String[] args) {
 
-        try (Scanner input = new Scanner(System.in)) {
+        Scanner input = new Scanner(System.in);
 
-            int[] numbers = new int[5];
+        String[] names = {"Amar", "Akbar", "Anthony"};
+        int size = names.length;
 
-            for (int i = 0; i < numbers.length; i++) {
-                System.out.print("Enter number " + (i + 1) + ": ");
-                numbers[i] = input.nextInt();
+        int[] ages = new int[size];
+        double[] heights = new double[size];
+
+        for (int i = 0; i < size; i++) {
+
+            System.out.print("Enter age of " + names[i] + ": ");
+            int age = input.nextInt();
+
+            System.out.print("Enter height of " + names[i] + ": ");
+            double height = input.nextDouble();
+
+            if (age <= 0 || height <= 0) {
+                System.out.println("Invalid input. Enter again.");
+                i--;
+                continue;
             }
 
-            for (int i = 0; i < numbers.length; i++) {
-                if (numbers[i] > 0) {
-                    if (numbers[i] % 2 == 0) {
-                        System.out.println(numbers[i] + " is Positive and Even");
-                    } else {
-                        System.out.println(numbers[i] + " is Positive and Odd");
-                    }
-                } else if (numbers[i] < 0) {
-                    System.out.println(numbers[i] + " is Negative");
-                } else {
-                    System.out.println(numbers[i] + " is Zero");
-                }
+            ages[i] = age;
+            heights[i] = height;
+        }
+
+        int youngestIndex = 0;
+        int tallestIndex = 0;
+
+        for (int i = 1; i < size; i++) {
+
+            if (ages[i] < ages[youngestIndex]) {
+                youngestIndex = i;
             }
 
-            int first = numbers[0];
-            int last = numbers[numbers.length - 1];
-
-            if (first == last) {
-                System.out.println("First and Last are Equal");
-            } else if (first > last) {
-                System.out.println("First is Greater than Last");
-            } else {
-                System.out.println("First is Less than Last");
+            if (heights[i] > heights[tallestIndex]) {
+                tallestIndex = i;
             }
         }
+
+        System.out.println("Youngest Friend: " + names[youngestIndex]);
+        System.out.println("Tallest Friend: " + names[tallestIndex]);
+
+        input.close();
     }
 }
